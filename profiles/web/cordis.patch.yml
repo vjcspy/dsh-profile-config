@@ -116,6 +116,10 @@
 - id: opencode-go
   name: dsh-opencode-go
   config:
+    sidebarEntry: false
+    usageDisplay: auto
+    usagePillStyle: concentric
+    appearanceTheme: native
     modelVisibility:
       minimax-m2.7: false
       kimi-k2.7-code: false
@@ -134,6 +138,7 @@
         name: "05"
         apiKeyEnv: DSH_OPENCODE_GO_ACCOUNT_08715E1A7B9C38FFEDB026CE32D20576
     autoSwitch: true
+    showSidebarQuota: false
 - id: dsh-ssh-hosts
   name: dsh-ssh-hosts
   config:
@@ -151,3 +156,4 @@
   name: "@deepseek-ai/dsh-subagent"
   config:
     maxActiveSubagents: 10
+    maxDepth: 3
