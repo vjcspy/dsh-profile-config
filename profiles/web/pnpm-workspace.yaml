@@ -19,3 +19,5 @@ allowBuilds:
   protobufjs: false
   cloudflared: true
   bun: false
+patchedDependencies:
+  dsh-mermaid@0.5.3: patches/dsh-mermaid@0.5.3-vjcspy-patch.1.patch

@@ -137,7 +137,6 @@
       - id: 08715e1a7b9c38ffedb026ce32d20576
         name: "05"
         apiKeyEnv: DSH_OPENCODE_GO_ACCOUNT_08715E1A7B9C38FFEDB026CE32D20576
-    autoSwitch: true
     showSidebarQuota: false
 - id: dsh-ssh-hosts
   name: dsh-ssh-hosts
@@ -157,3 +156,7 @@
   config:
     maxActiveSubagents: 10
     maxDepth: 3
+- id: connection
+  name: '@deepseek-ai/dsh-client-connection'
+  config:
+    trustedHosts: !!js "['dsh.bluestone.systems', ...ctx.webStartup.trustedHosts]"

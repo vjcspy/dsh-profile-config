@@ -1,0 +1,34 @@
+diff --git a/lib/index.js b/lib/index.js
+index defce3f19e9d7d38d9a2057b6dae7707c4496209..34b5cfccc94b93dab8fe7e220fd66ff015ff713c 100644
+--- a/lib/index.js
++++ b/lib/index.js
+@@ -1033,7 +1033,7 @@ async function serveAsset(req, res, read, mediaType = "text/javascript", cache =
+   }
+ }
+ function registerAsset(server, path, file, mediaType) {
+-  return server.register({ kind: "exact", path, handler: (req, res) => serveAsset(req, res, () => readFile(file), mediaType) });
++  return server.register({ kind: "exact", path, auth: "anonymous", handler: (req, res) => serveAsset(req, res, () => readFile(file), mediaType) });
+ }
+ function serveRuntime(req, res) {
+   const prefix = `${RUNTIME_PREFIX}/${RUNTIME_REVISION}/`;
+@@ -1065,6 +1065,7 @@ function apply(ctx, config) {
+       unregister = server.register({
+         kind: "exact",
+         path: CONFIG_PATH,
++        auth: "anonymous",
+         handler(req, res) {
+           const headers = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
+           if (req.method !== "GET" && req.method !== "HEAD") {
+@@ -1094,10 +1095,11 @@ function apply(ctx, config) {
+       }
+     };
+   }, "dsh-mermaid: config route");
+-  ctx.effect(() => ctx.webServer.register({ kind: "prefix", path: RUNTIME_PREFIX, handler: serveRuntime }), "dsh-mermaid: runtime assets route");
++  ctx.effect(() => ctx.webServer.register({ kind: "prefix", path: RUNTIME_PREFIX, auth: "anonymous", handler: serveRuntime }), "dsh-mermaid: runtime assets route");
+   ctx.effect(() => ctx.webServer.register({
+     kind: "exact",
+     path: RUNTIME_PATH,
++    auth: "anonymous",
+     handler: (req, res) => serveAsset(req, res, () => `export * from '${runtimeUrl()}';export {default} from '${runtimeUrl()}';`, "text/javascript", "no-cache")
+   }), "dsh-mermaid: runtime entry route");
+   ctx.effect(() => registerAsset(ctx.webServer, SETTINGS_PATH, settingsFile), "dsh-mermaid: settings runtime route");
