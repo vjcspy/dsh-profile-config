@@ -8,9 +8,9 @@
 - id: agent-default-model
   name: "@deepseek-ai/dsh-agent-default-model"
   config:
-    provider: dsh-opencode-go
-    model: deepseek-v4.1-flash
-    reasoningEffort: max
+    provider: claude
+    model: claude-opus-5-5
+    reasoningEffort: xhigh
 - id: permission
   name: "@deepseek-ai/dsh-permission-presets"
   config:
@@ -165,3 +165,7 @@
   name: "@deepseek-ai/dsh-client-ui-sidebar-documentpreview"
   config:
     newFilePreview: false
+- id: ui-cua
+  name: "@deepseek-ai/dsh-cua"
+  config:
+    blockSystemInput: false

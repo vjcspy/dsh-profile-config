@@ -18,10 +18,10 @@
         "dsh-opencode-go",
         "dsh-better-ui-ux",
         "aweave-dsh-devkit",
-        "@deepseek-ai/dsh-subagent-claude-code",
         "dsh-session-workspaces",
         "dsh-ssh-hosts",
-        "dsh-intellij-git"
+        "dsh-intellij-git",
+        "dsh-request-retry-fallback"
       ],
       "patchReload": "live"
     }
@@ -36,12 +36,13 @@
     "dsh-debate-bridge": "file:/Users/P823468/work/aweave/workspaces/k/dsh/dsh-debate-bridge",
     "dsh-intellij-git": "file:/Users/P823468/work/aweave/workspaces/k/dsh/dsh-intellij-git",
     "dsh-mermaid": "0.5.3",
-    "dsh-opencode-go": "^0.7.4",
+    "dsh-opencode-go": "0.7.5",
     "dsh-opencode-palette": "^2.1.12",
     "dsh-plugin-subscriptions": "^0.11.1",
     "dsh-project-context": "file:/Users/P823468/work/aweave/workspaces/k/dsh/dsh-project-context",
+    "dsh-request-retry-fallback": "file:/Users/P823468/work/aweave/workspaces/k/dsh/dsh-plugins/packages/dsh-request-retry-fallback",
     "dsh-session-workspaces": "file:/Users/P823468/work/aweave/workspaces/k/dsh/dsh-session-workspaces",
     "dsh-ssh-hosts": "file:/Users/P823468/work/aweave/workspaces/k/dsh/dsh-ssh-hosts",
-    "dshmarket": "1.88.5"
+    "dshmarket": "1.88.7"
   }
 }
